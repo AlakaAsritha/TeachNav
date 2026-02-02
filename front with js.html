@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeachNav - Teacher Locator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        #map {
+            height: 400px;
+            width: 100%;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h2>TeachNav - Find Your Teacher</h2>
+    
+    <label for="teacherId">Enter Teacher ID:</label>
+    <input type="text" id="teacherId" placeholder="e.g., RFID123">
+    <button onclick="fetchTeacherLocation()">Find</button>
+    
+    <div id="location"></div>
+    <div id="map"></div>
+
+    <script>
+        function fetchTeacherLocation() {
+            let teacherId = document.getElementById("teacherId").value; // Get input value
+
+            if (!teacherId) {
+                alert("Please enter a Teacher ID.");
+                return;
+            }
+
+            fetch(`http://127.0.0.1:5000/get_teacher_location?id=${teacherId}`) // Send teacher ID to backend
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        document.getElementById("location").innerHTML = "<h3>Teacher not found.</h3>";
+                        document.getElementById("map").innerHTML = "";
+                    } else {
+                        document.getElementById("location").innerHTML = `<h3>${data.name} is in ${data.room}</h3>`;
+                        loadMap(data.lat, data.lng);
+                    }
+                })
+                .catch(error => console.error('Error fetching location:', error));
+        }
+
+        function loadMap(lat, lng) {
+            document.getElementById("map").innerHTML = 
+                `<iframe width="100%" height="400" 
+                src="https://maps.google.com/maps?q=${lat},${lng}&z=15&output=embed"></iframe>`;
+        }
+    </script>
+</body>
+</html>

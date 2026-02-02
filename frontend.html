@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeachNav - Find Your Teacher</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 50px;
+        }
+        input {
+            padding: 10px;
+            margin: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        #location {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+        #map {
+            width: 100%;
+            height: 400px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h2>TeachNav - Teacher Locator</h2>
+    <label for="teacherId">Enter Teacher ID:</label>
+    <input type="text" id="teacherId" placeholder="Enter ID">
+    <button onclick="findTeacher()">Search</button>
+    <div id="location"></div>
+    <div id="map"></div>
+
+    <script>
+        function findTeacher() {
+            let teacherId = document.getElementById("teacherId").value;
+            if (!teacherId) {
+                alert("Please enter a Teacher ID");
+                return;
+            }
+            
+            // Simulating API call - Replace with actual API request
+            fetch(`https://your-backend-api.com/getTeacherLocation?id=${teacherId}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        document.getElementById("location").innerText = `Teacher Location: ${data.location}`;
+                        document.getElementById("map").innerHTML = `<iframe width="100%" height="400" src="https://maps.google.com/maps?q=${data.latitude},${data.longitude}&output=embed"></iframe>`;
+                    } else {
+                        document.getElementById("location").innerText = "Teacher not found.";
+                        document.getElementById("map").innerHTML = "";
+                    }
+                })
+                .catch(error => {
+                    console.error("Error fetching data:", error);
+                    document.getElementById("location").innerText = "Error fetching teacher data.";
+                });
+        }
+    </script>
+</body>
+</html>

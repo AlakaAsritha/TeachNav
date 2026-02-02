@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>TeachNav - Teacher Locator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        #map {
+            height: 400px;
+            width: 100%;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h2>TeachNav - Find Your Teacher</h2>
+    <label for="teacherId">Enter Teacher ID:</label>
+    <input type="text" id="teacherId" placeholder="e.g., T123">
+    <button onclick="findTeacher()">Find</button>
+    
+    <div id="location"></div>
+    <div id="map"></div>
+
+    <script>
+        // Predefined teacher locations
+        const teacherLocations = {
+            "T123": { name: "Dr. Sharma", lat: 17.385, lng: 78.486, room: "Room 101" },
+            "T456": { name: "Prof. Verma", lat: 17.390, lng: 78.480, room: "Lab 2" },
+            "T789": { name: "Ms. Reddy", lat: 17.388, lng: 78.482, room: "Library" }
+        };
+
+        function findTeacher() {
+            let teacherId = document.getElementById("teacherId").value;
+            let info = teacherLocations[teacherId];
+            
+            if (info) {
+                document.getElementById("location").innerHTML = 
+                    `<h3>${info.name} is in ${info.room}</h3>`;
+                loadMap(info.lat, info.lng);
+            } else {
+                document.getElementById("location").innerHTML = "<h3>Teacher not found.</h3>";
+                document.getElementById("map").innerHTML = "";
+            }
+        }
+
+        function loadMap(lat, lng) {
+            document.getElementById("map").innerHTML = 
+                `<iframe width="100%" height="400" 
+                src="https://maps.google.com/maps?q=${lat},${lng}&z=15&output=embed"></iframe>`;
+        }
+    </script>
+</body>
+</html>
